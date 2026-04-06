@@ -1,4 +1,5 @@
 #include "isotp_listener.h"
+#include "../uart/uart_protocol.h"
 #include <zephyr/logging/log.h>
 #include <string.h>
 #include <stdio.h>
@@ -14,66 +15,6 @@ static K_THREAD_STACK_ARRAY_DEFINE(pool_stacks,
                                    ISOTP_LISTENER_MAX_COUNT,
                                    ISOTP_LISTENER_STACK_SIZE);
 static K_MUTEX_DEFINE(pool_mutex);
-
-/* ------------------------------------------------------------------ */
-/* UART DMA TX                                                         */
-/* ------------------------------------------------------------------ */
-
-/* Static — DTC reads this after uart_tx returns, must not be on stack */
-static uint8_t   dma_buf[ISOTP_LISTENER_MAX_PAYLOAD + 34];
-static K_SEM_DEFINE(uart_tx_sem, 1, 1);
-
-static void uart_async_cb(const struct device *uart,
-                           struct uart_event *evt,
-                           void *user_data)
-{
-    ARG_UNUSED(uart);
-    ARG_UNUSED(user_data);
-
-    switch (evt->type) {
-    case UART_TX_DONE:
-    case UART_TX_ABORTED:
-        k_sem_give(&uart_tx_sem);
-        break;
-    default:
-        break;
-    }
-}
-
-int uart_cbor_init(const struct device *uart)
-{
-    if (!device_is_ready(uart)) {
-        return -ENODEV;
-    }
-    return uart_callback_set(uart, uart_async_cb, NULL);
-}
-
-static void send_cbor_uart(const struct device *uart,
-                           uint32_t rx_id,
-                           const uint8_t *data, size_t len,
-                           uint32_t timestamp_ms)
-{
-    zcbor_state_t zs[2];
-    zcbor_new_encode_state(zs, 2,
-                           dma_buf + 2,
-                           sizeof(dma_buf) - 2, 3);
-
-    zcbor_map_start_encode(zs, 3);
-    zcbor_tstr_put_lit(zs, "id");
-    zcbor_uint32_put(zs, rx_id);
-    zcbor_tstr_put_lit(zs, "ts");
-    zcbor_uint32_put(zs, timestamp_ms);
-    zcbor_tstr_put_lit(zs, "data");
-    zcbor_bstr_encode_ptr(zs, data, len);
-    zcbor_map_end_encode(zs, 3);
-
-    size_t cbor_len = zs->payload - (dma_buf + 2);
-    dma_buf[0] = cbor_len & 0xFF;
-    dma_buf[1] = (cbor_len >> 8) & 0xFF;
-
-    k_sem_take(&uart_tx_sem, K_FOREVER);
-    uart_tx(uart, dma_buf, cbor_len + 2, SYS_FOREVER_US);
-}
 
 /* ------------------------------------------------------------------ */
 /* RX output — RTT shell + UART                                        */
@@ -104,11 +45,7 @@ static void on_rx(struct isotp_listener *l,
         }
     }
 
-    if (l->uart_dev != NULL) {
-        send_cbor_uart(l->uart_dev,
-                       l->rx_addr->std_id,
-                       data, len, ts_ms);
-    }
+    uart_protocol_on_can_rx(l->rx_addr->std_id, data, len, ts_ms);
 }
 
 /* ------------------------------------------------------------------ */
@@ -259,8 +196,7 @@ struct isotp_listener *isotp_listener_create(
     const struct isotp_fc_opts *fc_opts,
     int                         priority,
     const char                 *name,
-    const struct shell         *sh,
-    const struct device        *uart_dev)
+    const struct shell         *sh)
 {
     if (!device_is_ready(can_dev)) {
         LOG_ERR("CAN device not ready");
@@ -297,7 +233,6 @@ struct isotp_listener *isotp_listener_create(
     l->tx_addr  = &l->tx_addr_storage;
     l->fc_opts  = &l->fc_opts_storage;
     l->can_dev  = can_dev;
-    l->uart_dev = uart_dev;
     l->sh       = sh;
     l->active   = true;
 

@@ -19,6 +19,11 @@
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
+struct isotp_listener_msg {
+    uint32_t id;
+    uint8_t  data[ISOTP_LISTENER_MAX_PAYLOAD];
+    size_t   len;
+};
 
 struct isotp_listener {
     bool                        active;
@@ -28,7 +33,6 @@ struct isotp_listener {
     const struct isotp_msg_id  *tx_addr;
     const struct isotp_fc_opts *fc_opts;
     const struct shell         *sh;
-    const struct device        *uart_dev;
 
     struct isotp_recv_ctx       recv_ctx;
     struct isotp_send_ctx       send_ctx;
@@ -64,8 +68,7 @@ struct isotp_listener *isotp_listener_create(
     const struct isotp_fc_opts *fc_opts,
     int                         priority,
     const char                 *name,
-    const struct shell         *sh,
-    const struct device        *uart_dev);
+    const struct shell         *sh);
 
 /**
  * Destroy a listener and return it to the pool.
@@ -99,17 +102,5 @@ struct isotp_listener *isotp_listener_find_by_index(int idx);
 int isotp_listener_send(struct isotp_listener *listener,
                         const uint8_t         *data,
                         size_t                 len);
-
-/* ------------------------------------------------------------------ */
-/* UART CBOR output                                                    */
-/* ------------------------------------------------------------------ */
-
-/**
- * Initialise async UART for binary CBOR output.
- * Must be called before any listener is created.
- *
- * @return 0 on success, negative errno on failure.
- */
-int uart_cbor_init(const struct device *uart);
 
 #endif /* ISOTP_LISTENER_H */
