@@ -8,6 +8,9 @@
 #define CAN_DEVICE_NODE DT_CHOSEN(zephyr_canbus)
 static const struct device *can_dev = DEVICE_DT_GET(CAN_DEVICE_NODE);
 
+#define UART_NODE DT_CHOSEN(zephyr_console)
+static const struct device *uart_dev = DEVICE_DT_GET(UART_NODE);
+
 static struct k_sem        loopback_sem;
 static struct can_frame    loopback_rx_frame;
 
@@ -44,8 +47,8 @@ static int cmd_listen(const struct shell *sh, size_t argc, char **argv)
         can_dev, &rx, &tx, &fc,
         CONFIG_MAINBOARD_CAN_RX_THREAD_PRIORITY,
         argv[1],
-        sh);
-
+        sh,
+        uart_dev);
     if (l == NULL) {
         shell_error(sh, "Listener pool full");
         return -ENOMEM;

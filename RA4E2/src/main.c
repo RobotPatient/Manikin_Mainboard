@@ -7,17 +7,20 @@
 LOG_MODULE_REGISTER(main, CONFIG_LOG_DEFAULT_LEVEL);
 
 #define CAN_DEVICE_NODE DT_CHOSEN(zephyr_canbus)
+#define UART_NODE DT_CHOSEN(zephyr_console)
+
 
 int main(void)
 {
 	int ret = -1;
     const struct device *can_dev = DEVICE_DT_GET(CAN_DEVICE_NODE);
 
-    if (!device_is_ready(can_dev)) {
-        LOG_ERR("CAN device not ready");
+    const struct device *uart_dev = DEVICE_DT_GET(UART_NODE);
+
+    if (!device_is_ready(can_dev) || !device_is_ready(uart_dev)) {
         return -ENODEV;
     }
-
+uart_cbor_init(uart_dev);
 #ifdef CONFIG_MAINBOARD_CAN_FD_MODE
     ret = can_set_mode(can_dev, CAN_MODE_FD);
     if (ret != 0) {
