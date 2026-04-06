@@ -1,0 +1,28 @@
+manifest:
+  remotes:
+  - name: zephyrproject
+    url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+  - name: zephyr
+    repo-path: zephyr
+    remote: zephyrproject
+    revision: v4.3.0
+    import:
+      path-prefix: external
+      name-allowlist:
+      - cmsis_6
+      - picolibc
+      - segger
+      - mcuboot
+      - mbedtls
+      - crypto
+      - libmetal
+      - littlefs
+      - net-tools
+      - tinycrypt
+      - zcbor
+      - zscilib
+      - hal_renesas
+      - tf-psa-crypto
+      - trusted-firmware-m

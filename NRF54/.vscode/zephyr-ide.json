@@ -1,0 +1,37 @@
+{
+  "projects": {
+    "NRF54": {
+      "rel_path": "",
+      "name": "NRF54",
+      "buildConfigs": {
+        "build/nrf54l15dk/nrf54l15/cpuapp": {
+          "relBoardSubDir": "nordic/nrf54l15dk",
+          "board": "nrf54l15dk/nrf54l15/cpuapp",
+          "name": "build/nrf54l15dk/nrf54l15/cpuapp",
+          "westBuildArgs": "",
+          "westBuildCMakeArgs": " -DCONFIG_DEBUG_OPTIMIZATIONS=y -DCONFIG_DEBUG_THREAD_INFO=y ",
+          "debugOptimization": "Debug",
+          "confFiles": {
+            "config": [],
+            "extraConfig": [],
+            "overlay": [],
+            "extraOverlay": [
+              "overlay/nrf54dk.overlay"
+            ]
+          },
+          "launchTarget": "Zephyr IDE: Debug",
+          "buildDebugTarget": "Zephyr IDE: Debug",
+          "attachTarget": "Zephyr IDE: Attach",
+          "runnerConfigs": {}
+        }
+      },
+      "twisterConfigs": {},
+      "confFiles": {
+        "config": [],
+        "extraConfig": [],
+        "overlay": [],
+        "extraOverlay": []
+      }
+    }
+  }
+}

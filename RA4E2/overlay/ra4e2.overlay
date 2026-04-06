@@ -1,0 +1,12 @@
+&canfd0 {
+    status = "okay";
+    channel = <0>;
+    pinctrl-0 = <&canfd0_default>;
+    pinctrl-names = "default";
+};
+
+/ {
+    chosen {
+        zephyr,canbus = &canfd0;
+    };
+};

@@ -1,0 +1,35 @@
+manifest:
+  remotes:
+  - name: zephyrproject
+    url-base: https://github.com/zephyrproject-rtos
+  - name: manikin
+    url-base: https://github.com/RobotPatient
+
+  projects:
+  - name: zephyr
+    repo-path: zephyr
+    remote: zephyrproject
+    revision: v4.3.0
+    import:
+      path-prefix: external
+      name-allowlist:
+      - cmsis_6
+      - picolibc
+      - segger
+      - mcuboot
+      - mbedtls
+      - crypto
+      - libmetal
+      - littlefs
+      - net-tools
+      - tinycrypt
+      - zcbor
+      - zscilib
+      - hal_nordic
+      - tf-psa-crypto
+      - trusted-firmware-m
+
+  - name: Manikin_Software_Libraries_V3
+    remote: manikin
+    revision: dev
+    path: external/manikin_software_libraries_v3

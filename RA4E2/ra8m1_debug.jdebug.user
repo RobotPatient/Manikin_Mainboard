@@ -1,0 +1,14 @@
+
+
+
+Breakpoint=/home/victor/Documents/Manikin_Mainboard/RA4E2/src/main.c:18, State=BP_STATE_ON
+OpenDocument="main.c", FilePath="/home/victor/Documents/Manikin_Mainboard/RA4E2/src/main.c", Line=6
+OpenDocument="reset.S", FilePath="/home/victor/Documents/Manikin_Mainboard/RA4E2/external/zephyr/arch/arm/core/cortex_m/reset.S", Line=141
+OpenToolbar="Debug", Floating=0, x=0, y=0
+OpenWindow="Functions", DockArea=LEFT, x=0, y=0, w=300, h=841, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Terminal", DockArea=BOTTOM, x=0, y=0, w=1536, h=645, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+SmartViewPlugin="", Page="", Toolbar="Hidden", Window="SmartView 1"
+TableHeader="Functions", SortCol="Name", SortOrder="DESCENDING", VisibleCols=["Name";"Address";"Size";"#Insts";"Source"], ColWidths=[1020;100;100;100;1694]
+TableHeader="Power Sampling", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time";"Ch 0"], ColWidths=[100;100;100]
+TableHeader="RegisterSelectionDialog", SortCol="None", SortOrder="ASCENDING", VisibleCols=[], ColWidths=[]
+TableHeader="TargetExceptionDialog", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Address";"Description"], ColWidths=[200;100;100;359]

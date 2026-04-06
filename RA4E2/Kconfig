@@ -1,0 +1,41 @@
+# Private config options for Mainboard firmware
+
+mainmenu "Mainboard config"
+
+
+menu "Mainboard"
+
+config MAINBOARD_CAN_LOOPBACK_MODE
+    bool "Use CAN loopback mode"
+    help
+      Set the CAN controller to loopback mode for testing without a second board.
+
+config MAINBOARD_CAN_RX_THREAD_STACK_SIZE
+    int "RX thread stack size"
+    default 512
+    help
+      Stack size in bytes for CAN RX threads.
+
+config MAINBOARD_CAN_RX_THREAD_PRIORITY
+    int "RX thread priority"
+    default 2
+    help
+      Priority for CAN RX threads.
+
+config MAINBOARD_CAN_FD_MODE
+    bool "Use CAN FD"
+    select CAN_FD_MODE
+
+config MAINBOARD_CAN_ISOTP_RX_BUF_COUNT
+    int "ISO-TP RX buffer count"
+    default 4 if MAINBOARD_CAN_FD_MODE
+    default 2
+
+config MAINBOARD_ISOTP_LISTENER_MAX_COUNT
+    int "Maximum number of concurrent ISO-TP listeners"
+    default 4
+    help
+      Size of the static listener pool. Each slot costs one thread
+      stack and one isotp_listener struct.
+endmenu
+source "Kconfig.zephyr"

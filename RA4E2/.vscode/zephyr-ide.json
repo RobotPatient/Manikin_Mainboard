@@ -1,0 +1,55 @@
+{
+  "projects": {
+    "RA4E2": {
+      "rel_path": "",
+      "name": "RA4E2",
+      "buildConfigs": {
+        "build/ek_ra4e2": {
+          "relBoardSubDir": "renesas/ek_ra4e2",
+          "board": "ek_ra4e2",
+          "name": "build/ek_ra4e2",
+          "westBuildArgs": "",
+          "westBuildCMakeArgs": " -DCONFIG_DEBUG_OPTIMIZATIONS=y -DCONFIG_DEBUG_THREAD_INFO=y ",
+          "debugOptimization": "Debug",
+          "confFiles": {
+            "config": [],
+            "extraConfig": [],
+            "overlay": [],
+            "extraOverlay": [
+              "overlay/ra4e2.overlay"
+            ]
+          },
+          "launchTarget": "Zephyr IDE: Debug",
+          "buildDebugTarget": "Zephyr IDE: Debug",
+          "attachTarget": "Zephyr IDE: Attach",
+          "runnerConfigs": {}
+        },
+        "build/ek_ra8m1": {
+          "relBoardSubDir": "renesas/ek_ra8m1",
+          "board": "ek_ra8m1",
+          "name": "build/ek_ra8m1",
+          "westBuildArgs": "",
+          "westBuildCMakeArgs": " -DCONFIG_DEBUG_OPTIMIZATIONS=y -DCONFIG_DEBUG_THREAD_INFO=y ",
+          "debugOptimization": "Debug",
+          "confFiles": {
+            "config": [],
+            "extraConfig": [],
+            "overlay": [],
+            "extraOverlay": []
+          },
+          "launchTarget": "Zephyr IDE: Debug",
+          "buildDebugTarget": "Zephyr IDE: Debug",
+          "attachTarget": "Zephyr IDE: Attach",
+          "runnerConfigs": {}
+        }
+      },
+      "twisterConfigs": {},
+      "confFiles": {
+        "config": [],
+        "extraConfig": [],
+        "overlay": [],
+        "extraOverlay": []
+      }
+    }
+  }
+}
